@@ -1,0 +1,41 @@
+stages:
+  preprocess:
+    cmd: python src/preprocessing.py
+    deps:
+      - src/preprocessing.py
+      - data/raw/tweets_suspect.csv
+    outs:
+      - data/processed/clean_tweets.csv
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/clean_tweets.csv
+    params:
+      - random_state
+      - test_size
+      - tfidf
+      - model
+    outs:
+      - models/best_model.pkl
+      - models/tfidf_vectorizer.pkl
+      - data/processed/test_data.csv
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - models/best_model.pkl
+      - models/tfidf_vectorizer.pkl
+      - data/processed/test_data.csv
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    outs:
+      - reports/classification_report.txt:
+          cache: false
+      - reports/confusion_matrix.png:
+          cache: false
+      - reports/roc_curve.png:
+          cache: false

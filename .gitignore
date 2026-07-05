@@ -6,11 +6,12 @@ venv/
 
 .ipynb_checkpoints/
 
-data/raw/
-data/processed/
-data/models/
-
-*.pkl
+# Les données, modèles et rapports sont versionnés par DVC.
+# DVC ajoute lui-même les fichiers lourds dans des .gitignore par dossier
+# tout en gardant les fichiers pointeurs *.dvc et dvc.lock dans Git.
 
 .env
 .DS_Store
+
+# Fichiers locaux de l'outillage
+.claude/

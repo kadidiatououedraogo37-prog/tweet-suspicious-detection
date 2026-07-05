@@ -1,0 +1,92 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/preprocessing.py
+    deps:
+    - path: data/raw/tweets_suspect.csv
+      hash: md5
+      md5: 60e5f26c964cb0a766047fd993102170
+      size: 4695170
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 995bf74e23b8b4d82d14bfd565b5c363
+      size: 2937
+    outs:
+    - path: data/processed/clean_tweets.csv
+      hash: md5
+      md5: e7cf9b6ade7f31ec465868bb698a155a
+      size: 7004830
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/clean_tweets.csv
+      hash: md5
+      md5: e7cf9b6ade7f31ec465868bb698a155a
+      size: 7004830
+    - path: src/train.py
+      hash: md5
+      md5: ce51f51ff91774e25ad1b3eeb48f3a72
+      size: 3363
+    params:
+      params.yaml:
+        model:
+          class_weight: balanced
+          C: 1.0
+          max_iter: 1000
+        random_state: 42
+        test_size: 0.2
+        tfidf:
+          max_features: 5000
+          min_df: 5
+          ngram_range:
+          - 1
+          - 2
+    outs:
+    - path: data/processed/test_data.csv
+      hash: md5
+      md5: 3e1fda4eb58e8e47dd494bac22eaa041
+      size: 499939
+    - path: models/best_model.pkl
+      hash: md5
+      md5: 598d7402e284ce3f3cdd39ab8058452e
+      size: 40863
+    - path: models/tfidf_vectorizer.pkl
+      hash: md5
+      md5: bd59e79b85b8fe68917d179ad2ce2c87
+      size: 184969
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/test_data.csv
+      hash: md5
+      md5: 3e1fda4eb58e8e47dd494bac22eaa041
+      size: 499939
+    - path: models/best_model.pkl
+      hash: md5
+      md5: 598d7402e284ce3f3cdd39ab8058452e
+      size: 40863
+    - path: models/tfidf_vectorizer.pkl
+      hash: md5
+      md5: bd59e79b85b8fe68917d179ad2ce2c87
+      size: 184969
+    - path: src/evaluate.py
+      hash: md5
+      md5: 03b1752bf2aff5a0d71e73657ee9fa42
+      size: 3240
+    outs:
+    - path: reports/classification_report.txt
+      hash: md5
+      md5: ea4ed7868aa166e5ca5c89e631de6e7c
+      size: 326
+    - path: reports/confusion_matrix.png
+      hash: md5
+      md5: 5d9ef81e3fdcf951bc878abd436c6cd7
+      size: 51638
+    - path: reports/metrics.json
+      hash: md5
+      md5: fe8b18057c7a4db0eecf3e6055247d55
+      size: 180
+    - path: reports/roc_curve.png
+      hash: md5
+      md5: 3966a73458cb8cfd2cc487c29c795415
+      size: 97571
