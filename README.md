@@ -1,4 +1,4 @@
-# 🕵️ Détection de Tweets Suspects — Git & DVC
+# Détection de Tweets Suspects — Git & DVC
 
 Solution complète de **classification automatique de tweets suspects**, couvrant
 tout le cycle de vie d'un projet de Machine Learning : exploration, prétraitement
@@ -8,7 +8,7 @@ application **Streamlit**.
 
 ---
 
-## 📁 Structure du projet
+## Structure du projet
 
 ```
 tweet-suspicious-detection/
@@ -38,11 +38,11 @@ tweet-suspicious-detection/
 
 ---
 
-## ⚙️ Installation
+## Installation
 
 ```bash
 # 1. Cloner le dépôt
-git clone <url-du-repo>
+git clone https://github.com/kadidiatououedraogo37-prog/tweet-suspicious-detection.git
 cd tweet-suspicious-detection
 
 # 2. Créer et activer un environnement virtuel
@@ -58,7 +58,7 @@ python -m spacy download en_core_web_sm
 
 ---
 
-## 🔁 Reproduire les résultats (DVC)
+## Reproduire les résultats (DVC)
 
 Le projet est entièrement reproductible. Après installation :
 
@@ -92,7 +92,7 @@ dvc metrics show
 
 ---
 
-## 🚀 Déploiement — Application Streamlit
+## Déploiement — Application Streamlit
 
 ```bash
 streamlit run app/streamlit_app.py
@@ -109,7 +109,7 @@ python -m src.predict "This is the tweet to classify"
 
 ---
 
-## 🧠 Méthodologie
+## Méthodologie
 
 - **Prétraitement** : minuscules, expansion des contractions, décodage HTML,
   suppression des URLs / mentions / hashtags / chiffres / emojis / ponctuation,
@@ -126,14 +126,6 @@ python -m src.predict "This is the tweet to classify"
 
 ---
 
-## 📊 Résultats
-
-Les métriques sont enregistrées dans `reports/metrics.json` et les figures dans
-`reports/` (matrice de confusion, courbe ROC). Voir le rapport
-[`reports/REPORT.md`](reports/REPORT.md) pour l'analyse détaillée.
-
----
-
-## 🛠️ Stack technique
+## Stack technique
 
 Python · pandas · scikit-learn · NLTK · spaCy · DVC · Streamlit · matplotlib · seaborn
